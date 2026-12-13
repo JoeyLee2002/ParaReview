@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; worker-src 'none'; connect-src 'none'">
+<title>ParaReview · 逐段审阅</title><style>/*STYLE*/</style></head>
+<body>
+<header><strong><i data-lucide="book-open-check"></i>ParaReview</strong><span id="name"></span>
+<button id="open"><i data-lucide="folder-open"></i>打开 PDF</button>
+<button id="ai" class="main"><i data-lucide="messages-square"></i>我的 AI</button>
+<button id="output"><i data-lucide="download"></i>导出</button>
+<button id="help" title="使用指南"><i data-lucide="circle-help"></i></button></header>
+<main>
+<nav><div class="head"><b>审阅目录</b><small id="counter"></small></div>
+<progress id="done"></progress>
+<div class="bar"><input id="search" placeholder="搜索原文或标题" type="search"><select id="filter" aria-label="筛选"><option value="-1">全部</option><option value="0">未审</option><option value="1">已确认</option><option value="2">待修改</option><option value="3">缺讲解</option></select></div>
+<div id="list"></div></nav>
+<article>
+<div class="bar"><button id="toc" title="目录"><i data-lucide="list"></i></button><b id="place"></b>
+<button id="page" title="整页预览"><i data-lucide="scan"></i></button>
+<button id="split" title="按位置拆分"><i data-lucide="scissors"></i></button><button id="join" title="与同页下一段合并"><i data-lucide="merge"></i></button>
+<button id="zoomOut" title="缩小"><i data-lucide="zoom-out"></i></button><button id="zoomIn" title="放大"><i data-lucide="zoom-in"></i></button></div>
+<div id="paper"><canvas id="view"></canvas></div>
+<div id="transport" class="bar">
+<button id="prev" title="上一段"><i data-lucide="skip-back"></i></button><button class="main" id="play" title="朗读讲解"><i data-lucide="play"></i><span>播放</span></button><button id="next" title="下一段"><i data-lucide="skip-forward"></i></button>
+<select id="rate" aria-label="语速"><option value=".8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+<label><input id="continuous" type="checkbox">连续播放</label></div>
+<div id="explain"><small id="kind">讲解</small><h2 id="title"></h2><div id="summary"></div></div>
+</article>
+<aside><div class="head"><b>审阅记录</b><small id="state"></small></div>
+<div id="review"></div>
+<label for="note">我的批注</label><textarea id="note" placeholder="记录要改的句子、公式或数据…" rows="4"></textarea>
+<div class="bar"><button id="undo" title="恢复未审状态"><i data-lucide="undo-2"></i></button><button id="revise"><i data-lucide="flag"></i>待修改</button><button class="main" id="ok"><i data-lucide="check"></i>确认并继续</button></div>
+<small id="saved"></small></aside>
+</main>
+<dialog id="modal"><form method="dialog"><button id="close" aria-label="关闭"><i data-lucide="x"></i></button></form><div id="content"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<input id="file" type="file" hidden>
+<template id="licenses"><pre>NOTICES</pre></template>
+<script>/*SCRIPT*/</script></body></html>

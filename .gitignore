@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.pdf
+*.docx
+*.zip
+*.mp4
+*.srt
+*.project.json
+review-*.json
+.env*

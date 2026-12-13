@@ -1,0 +1,12 @@
+# ParaReview 1.0 | Quick guide
+
+Download ParaReview.html from the [latest release](https://github.com/JoeyLee2002/ParaReview/releases/latest). Open it in recent Edge or Chrome. The reader works offline. The fictional sensor experiment is ready to review immediately.
+
+1. **打开 PDF** (Open PDF). Export Word to PDF first. For scanned or multi-column material select 整页模式 (whole pages). Use the scissors to split at a horizontal boundary and the merge tool to join the next section on the same page. Finish segmentation before exporting tasks.
+2. **我的 AI** (My AI). Choose one section, five sections, five without commentary or the whole manuscript. Pick English. Copy the task or download the JSON. For figures use 带图包 ZIP, then give the extracted JSON and PNGs to a vision-capable assistant. No API keys are handled by ParaReview.
+3. Ask your assistant: “Follow review-request.json. Preserve document and section IDs. Return only the response JSON in response_shape. Check claims separately from bibliographic metadata, and flag anything you cannot verify.” An optional agent skill is included in skills/parareview.
+4. Paste the response or select the JSON file in the same dialog, then choose 检查并导入. Only summary and id are required per returned item. The outer document fingerprint must match. Partial responses are allowed. AI findings are not independent verification.
+5. Play the commentary using a local system voice. Check the original layout and sources. Enter notes on the right. 待修改 flags a passage; 确认并继续 accepts and advances. Use 导出 to export a project or review notes. Reopen the identical PDF before restoring a project. Back up regularly: browser storage for local files is not guaranteed.
+6. Optional Windows video: download the full ZIP release, install Python 3.10+ and a desktop SAPI voice. Run `python -m pip install -r requirements-video.txt` once. Export the video assets with 下载视频素材. Run `python render.py ParaReview-video.zip` to produce a chaptered MP4 and SRT. Run `python render.py` to list voices. Use `--voice Zira` to select an installed voice. Only sections with commentary are rendered.
+
+PDF limit: 80 MB. No OCR. Do not rely on extracted math, reading order or AI-generated references without checking. Tasks, notes, backups and video bundles may contain confidential content. Send material to another service only when authorized. The app itself makes no automated requests to AI providers. Clicking an external link opens that site.
